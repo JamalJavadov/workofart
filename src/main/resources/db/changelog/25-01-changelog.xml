@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1761406749924-1" author="camal">
+        <createTable tableName="answers">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_answers"/>
+            </column>
+            <column name="answer" type="VARCHAR(255)"/>
+            <column name="is_correct" type="BOOLEAN"/>
+            <column name="question_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761406749924-2" author="camal">
+        <createTable tableName="exam_result">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_exam_result"/>
+            </column>
+            <column name="att_user_id" type="BIGINT"/>
+            <column name="exam_id" type="BIGINT"/>
+            <column name="question_id" type="BIGINT"/>
+            <column name="answer_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761406749924-3" author="camal">
+        <createTable tableName="exams">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_exams"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761406749924-4" author="camal">
+        <createTable tableName="question">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_question"/>
+            </column>
+            <column name="question" type="VARCHAR(255)"/>
+            <column name="exam_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761406749924-5" author="camal">
+        <createTable tableName="users">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_users"/>
+            </column>
+            <column name="usernameatt" type="VARCHAR(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="full_name" type="VARCHAR(60)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(120)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone_number" type="VARCHAR(20)"/>
+            <column name="department" type="VARCHAR(40)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="position" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="employee_id" type="VARCHAR(40)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="manager_id" type="BIGINT"/>
+            <column name="join_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="office_location" type="VARCHAR(100)"/>
+            <column name="last_login" type="timestamp"/>
+            <column name="profile_picture_url" type="VARCHAR(255)"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761406749924-6" author="camal">
+        <addForeignKeyConstraint baseColumnNames="question_id" baseTableName="answers"
+                                 constraintName="FK_ANSWERS_ON_QUESTION" referencedColumnNames="id"
+                                 referencedTableName="question"/>
+    </changeSet>
+    <changeSet id="1761406749924-7" author="camal">
+        <addForeignKeyConstraint baseColumnNames="answer_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_ANSWER" referencedColumnNames="id"
+                                 referencedTableName="answers"/>
+    </changeSet>
+    <changeSet id="1761406749924-8" author="camal">
+        <addForeignKeyConstraint baseColumnNames="att_user_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_ATTUSER" referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+    <changeSet id="1761406749924-9" author="camal">
+        <addForeignKeyConstraint baseColumnNames="exam_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_EXAM" referencedColumnNames="id"
+                                 referencedTableName="exams"/>
+    </changeSet>
+    <changeSet id="1761406749924-10" author="camal">
+        <addForeignKeyConstraint baseColumnNames="question_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_QUESTION" referencedColumnNames="id"
+                                 referencedTableName="question"/>
+    </changeSet>
+    <changeSet id="1761406749924-11" author="camal">
+        <addForeignKeyConstraint baseColumnNames="exam_id" baseTableName="question" constraintName="FK_QUESTION_ON_EXAM"
+                                 referencedColumnNames="id" referencedTableName="exams"/>
+    </changeSet>
+    <changeSet id="1761406749924-12" author="camal">
+        <addForeignKeyConstraint baseColumnNames="manager_id" baseTableName="users" constraintName="FK_USERS_MANAGER"
+                                 referencedColumnNames="id" referencedTableName="users"/>
+    </changeSet>
+
+</databaseChangeLog>
