@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.attproject.AttProjectApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-27T06:50:39.938Z" hostname="TT202" time="0.654">
+  <properties/>
+  <testcase name="contextLoads()" classname="org.example.attproject.AttProjectApplicationTests" time="0.654"/>
+  <system-out><![CDATA[10:50:16.279 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.example.attproject.AttProjectApplicationTests]: AttProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:50:16.726 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.example.attproject.AttProjectApplication for test class org.example.attproject.AttProjectApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2025-10-27T10:50:18.230+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.a.AttProjectApplicationTests         : Starting AttProjectApplicationTests using Java 21.0.7 with PID 15176 (started by jamal.javadov in D:\ForJava\att-project-final-version)
+2025-10-27T10:50:18.233+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.a.AttProjectApplicationTests         : No active profile set, falling back to 1 default profile: "default"
+2025-10-27T10:50:26.602+04:00  INFO 15176 --- [att-project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-10-27T10:50:26.607+04:00  INFO 15176 --- [att-project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-27T10:50:26.855+04:00  INFO 15176 --- [att-project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 160 ms. Found 5 JPA repository interfaces.
+2025-10-27T10:50:26.875+04:00  INFO 15176 --- [att-project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-10-27T10:50:26.877+04:00  INFO 15176 --- [att-project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data LDAP repositories in DEFAULT mode.
+2025-10-27T10:50:26.919+04:00  INFO 15176 --- [att-project] [    Test worker] .RepositoryConfigurationExtensionSupport : Spring Data LDAP - Could not safely identify store assignment for repository candidate interface org.example.attproject.repository.AnswerRepository; If you want this repository to be a LDAP repository, consider annotating your entities with one of these annotations: org.springframework.ldap.odm.annotations.Entry (preferred), or consider extending one of the following types with your repository: org.springframework.data.ldap.repository.LdapRepository
+2025-10-27T10:50:26.921+04:00  INFO 15176 --- [att-project] [    Test worker] .RepositoryConfigurationExtensionSupport : Spring Data LDAP - Could not safely identify store assignment for repository candidate interface org.example.attproject.repository.AttUserRepository; If you want this repository to be a LDAP repository, consider annotating your entities with one of these annotations: org.springframework.ldap.odm.annotations.Entry (preferred), or consider extending one of the following types with your repository: org.springframework.data.ldap.repository.LdapRepository
+2025-10-27T10:50:26.925+04:00  INFO 15176 --- [att-project] [    Test worker] .RepositoryConfigurationExtensionSupport : Spring Data LDAP - Could not safely identify store assignment for repository candidate interface org.example.attproject.repository.ExamRepository; If you want this repository to be a LDAP repository, consider annotating your entities with one of these annotations: org.springframework.ldap.odm.annotations.Entry (preferred), or consider extending one of the following types with your repository: org.springframework.data.ldap.repository.LdapRepository
+2025-10-27T10:50:26.927+04:00  INFO 15176 --- [att-project] [    Test worker] .RepositoryConfigurationExtensionSupport : Spring Data LDAP - Could not safely identify store assignment for repository candidate interface org.example.attproject.repository.ExamResultRepository; If you want this repository to be a LDAP repository, consider annotating your entities with one of these annotations: org.springframework.ldap.odm.annotations.Entry (preferred), or consider extending one of the following types with your repository: org.springframework.data.ldap.repository.LdapRepository
+2025-10-27T10:50:26.930+04:00  INFO 15176 --- [att-project] [    Test worker] .RepositoryConfigurationExtensionSupport : Spring Data LDAP - Could not safely identify store assignment for repository candidate interface org.example.attproject.repository.QuestionRepository; If you want this repository to be a LDAP repository, consider annotating your entities with one of these annotations: org.springframework.ldap.odm.annotations.Entry (preferred), or consider extending one of the following types with your repository: org.springframework.data.ldap.repository.LdapRepository
+2025-10-27T10:50:26.932+04:00  INFO 15176 --- [att-project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 0 LDAP repository interfaces.
+2025-10-27T10:50:28.397+04:00  INFO 15176 --- [att-project] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-27T10:50:28.964+04:00  INFO 15176 --- [att-project] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@287ad0da
+2025-10-27T10:50:28.966+04:00  INFO 15176 --- [att-project] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-27T10:50:29.324+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.database                       : Set default schema name to public
+2025-10-27T10:50:30.675+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.changelog                      : Reading from public.databasechangelog
+2025-10-27T10:50:30.946+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.ui                             : Database is up to date, no changesets to execute
+2025-10-27T10:50:30.949+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.changelog                      : Reading from public.databasechangelog
+2025-10-27T10:50:30.985+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : UPDATE SUMMARY
+2025-10-27T10:50:30.985+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : Run:                          0
+2025-10-27T10:50:30.985+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : Previously run:              28
+2025-10-27T10:50:30.986+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : Filtered out:                 0
+2025-10-27T10:50:30.986+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : -------------------------------
+2025-10-27T10:50:30.986+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : Total change sets:           28
+2025-10-27T10:50:30.989+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.util                           : Update summary generated
+2025-10-27T10:50:30.992+04:00  INFO 15176 --- [att-project] [    Test worker] liquibase.command                        : Command execution complete
+2025-10-27T10:50:32.701+04:00  INFO 15176 --- [att-project] [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-27T10:50:32.808+04:00  INFO 15176 --- [att-project] [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-10-27T10:50:32.867+04:00  INFO 15176 --- [att-project] [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-27T10:50:33.419+04:00  INFO 15176 --- [att-project] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-27T10:50:33.491+04:00  WARN 15176 --- [att-project] [    Test worker] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-27T10:50:33.509+04:00  INFO 15176 --- [att-project] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 18.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-27T10:50:35.344+04:00  INFO 15176 --- [att-project] [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-27T10:50:35.389+04:00  INFO 15176 --- [att-project] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-27T10:50:35.990+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : Configuring DAO authentication provider
+2025-10-27T10:50:36.010+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : Configuring LDAP context source
+2025-10-27T10:50:36.036+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : LDAP context source configured. URLs: [ldap://attdc01.tedaruk.local:389], Base: dc=tedaruk,dc=local
+2025-10-27T10:50:36.042+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : Configuring LDAP authentication provider
+2025-10-27T10:50:36.045+04:00  INFO 15176 --- [att-project] [    Test worker] o.s.s.l.s.FilterBasedLdapUserSearch      : Searches will be performed from the root dc=tedaruk,dc=local since SearchBase not set
+2025-10-27T10:50:36.067+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : LDAP authentication provider configured successfully
+2025-10-27T10:50:36.070+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : Configuring authentication manager with LDAP and DAO providers
+2025-10-27T10:50:36.194+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.attproject.config.ApplicationConfig  : Configuring LDAP template
+2025-10-27T10:50:36.788+04:00  WARN 15176 --- [att-project] [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-27T10:50:37.557+04:00  INFO 15176 --- [att-project] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2025-10-27T10:50:37.668+04:00  INFO 15176 --- [att-project] [    Test worker] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [daoAuthenticationProvider, ldapAuthenticationProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2025-10-27T10:50:37.670+04:00  INFO 15176 --- [att-project] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2025-10-27T10:50:39.622+04:00  INFO 15176 --- [att-project] [    Test worker] o.e.a.AttProjectApplicationTests         : Started AttProjectApplicationTests in 22.536 seconds (process running for 25.731)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\jamal.javadov\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.17.7\fbf3d6d649ed37fc9e9c59480a05be0a26e3c2da\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>
