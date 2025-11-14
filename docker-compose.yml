@@ -1,0 +1,66 @@
+version: "3.9"
+
+services:
+  # ------------------------------------------------
+  # 1) External Postgres üçün DB init + backup import
+  #    Bir dəfə işləyib çıxacaq
+  # ------------------------------------------------
+  db-init:
+    image: postgres:16-alpine
+    container_name: management-db-init
+    environment:
+      # Burada 10.10.20.15-dəki Postgres-in SUPERUSER parolu olmalıdır
+      PGUSER: "POSTGRES_SUPERUSER"
+      PGPASSWORD: "POSTGRES_SUPERPASS"
+    command: >
+      sh -c "
+        echo 'Initializing Pgsql database on 10.10.20.15...' &&
+        psql -h 10.10.20.15 -p 5432 -f /init/init.sql
+      "
+    volumes:
+      - ./db/init:/init
+    restart: "no"
+
+  # ------------------------------------------------
+  # 2) Spring Boot tətbiqi
+  # ------------------------------------------------
+  app:
+    image: git.att.az:5050/att/managementmodule/managementmodule-backend:latest
+    container_name: management-backend
+
+    environment:
+      # Profil və port
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8081
+
+      # ==== External Postgres (10.10.20.15-dəki DB) ====
+      SPRING_DATASOURCE_URL: jdbc:postgresql://10.10.20.15:5432/Pgsql
+      SPRING_DATASOURCE_USERNAME: jamal
+      SPRING_DATASOURCE_PASSWORD: "Rt)368pX6@1t{uy}"
+
+      # Liquibase – prod üçün söndürülüb (prod yml-də də söndürülüb)
+      SPRING_LIQUIBASE_ENABLED: "false"
+
+      # LDAP
+      SPRING_LDAP_URLS: ldap://attdc01.tedaruk.local:389
+      SPRING_LDAP_BASE: dc=tedaruk,dc=local
+      SPRING_LDAP_USERNAME: cn=svc_ldap,ou=Service Accounts,dc=tedaruk,dc=local
+      SPRING_LDAP_PASSWORD: "7%8cQ/'[UwQmI32"
+
+      # JWT secret
+      SPRING_APP_JWT_SECRET: "$(Z+dBPwIYuQofRky/UvjciFnywmv97fzKCzS5Y3rHJjiLGWuvdtXa6EX7FVF8wbrc)"
+
+    ports:
+      - "8081:8081"
+
+    restart: unless-stopped
+
+    volumes:
+      - app_logs:/app/logs
+
+    depends_on:
+      - db-init
+
+volumes:
+  app_logs:
+    driver: local

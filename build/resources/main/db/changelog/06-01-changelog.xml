@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <!-- description -->
+    <changeSet id="1762405985538-1-desc" author="jamal.javadov" context="default">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="description"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="description" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- file_name -->
+    <changeSet id="1762405985538-2-file_name" author="jamal.javadov">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="file_name"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="file_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- image_content_type -->
+    <changeSet id="1762405985538-3-image_content_type" author="jamal.javadov">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="image_content_type"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="image_content_type" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- image_original_name -->
+    <changeSet id="1762405985538-4-image_original_name" author="jamal.javadov">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="image_original_name"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="image_original_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- image_size_bytes -->
+    <changeSet id="1762405985538-5-image_size_bytes" author="jamal.javadov">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="image_size_bytes"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="image_size_bytes" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- image_storage_path -->
+    <changeSet id="1762405985538-6-image_storage_path" author="jamal.javadov">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="image_storage_path"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="image_storage_path" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- image_stored_name -->
+    <changeSet id="1762405985538-7-image_stored_name" author="jamal.javadov">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <columnExists tableName="user_files" columnName="image_stored_name"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="user_files">
+            <column name="image_stored_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

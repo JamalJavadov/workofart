@@ -1,0 +1,259 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 134217728 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3925), pid=1100, tid=11836
+#
+# JRE version:  (21.0.8+1) (build )
+# Java VM: OpenJDK 64-Bit Server VM (21.0.8+1-b1038.72, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Djava.rmi.server.hostname=127.0.0.1 -Duser.timezone=UTC -Xmx2048m -Xms128m -Djdbc.classpath=C:\Users\jamal.javadov\AppData\Local\Temp\RemoteDriver6.classpath.txt --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.desktop/java.awt.peer=ALL-UNNAMED --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=jdk.unsupported/sun.misc=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 com.intellij.database.remote.RemoteJdbcServer org.postgresql.Driver
+
+Host: Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz, 4 cores, 7G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+Time: Wed Oct 29 08:58:19 2025 Azerbaijan Standard Time elapsed time: 0.013647 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000017b023b0130):  JavaThread "Unknown thread" [_thread_in_vm, id=11836, stack(0x0000002ed0e00000,0x0000002ed0f00000) (1024K)]
+
+Stack: [0x0000002ed0e00000,0x0000002ed0f00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6ebeb9]
+V  [jvm.dll+0x8cbec3]
+V  [jvm.dll+0x8ce47e]
+V  [jvm.dll+0x8ceb63]
+V  [jvm.dll+0x28adf6]
+V  [jvm.dll+0x6e8695]
+V  [jvm.dll+0x6dbeea]
+V  [jvm.dll+0x36689b]
+V  [jvm.dll+0x36e466]
+V  [jvm.dll+0x3c08c6]
+V  [jvm.dll+0x3c0b98]
+V  [jvm.dll+0x3390cc]
+V  [jvm.dll+0x339dbb]
+V  [jvm.dll+0x893349]
+V  [jvm.dll+0x3cda98]
+V  [jvm.dll+0x87c368]
+V  [jvm.dll+0x46283e]
+V  [jvm.dll+0x464521]
+C  [jli.dll+0x52ab]
+C  [ucrtbase.dll+0x21bb2]
+C  [KERNEL32.DLL+0x17374]
+C  [ntdll.dll+0x4cc91]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffc868c32c8, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x0000017b02406670 WorkerThread "GC Thread#0"                     [id=3432, stack(0x0000002ed0f00000,0x0000002ed1000000) (1024K)]
+  0x0000017b02418720 ConcurrentGCThread "G1 Main Marker"            [id=11208, stack(0x0000002ed1000000,0x0000002ed1100000) (1024K)]
+  0x0000017b024198d0 WorkerThread "G1 Conc#0"                       [id=688, stack(0x0000002ed1100000,0x0000002ed1200000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffc85fac0b7]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffc86937d58] Heap_lock - owner thread: 0x0000017b023b0130
+
+Heap address: 0x0000000080000000, size: 2048 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 12 size 40 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x0000000080000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 0K, committed 0K, reserved 0K
+  class space    used 0K, committed 0K, reserved 0K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x0000017b15800000,0x0000017b15c00000] _byte_map_base: 0x0000017b15400000
+
+Marking Bits: (CMBitMap*) 0x0000017b02406c80
+ Bits: [0x0000017b15c00000, 0x0000017b17c00000)
+
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.009 Loaded shared library C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff668f80000 - 0x00007ff668f8a000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\java.exe
+0x00007ffd10610000 - 0x00007ffd10808000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ffd0f5c0000 - 0x00007ffd0f682000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ffd0e0d0000 - 0x00007ffd0e3c6000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ffd0dfd0000 - 0x00007ffd0e0d0000 	C:\Windows\System32\ucrtbase.dll
+0x00007ffc85c40000 - 0x00007ffc85c5b000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\VCRUNTIME140.dll
+0x00007ffd03f50000 - 0x00007ffd03f68000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\jli.dll
+0x00007ffd0f3b0000 - 0x00007ffd0f551000 	C:\Windows\System32\USER32.dll
+0x00007ffd0e520000 - 0x00007ffd0e542000 	C:\Windows\System32\win32u.dll
+0x00007ffcf5c20000 - 0x00007ffcf5ebb000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256\COMCTL32.dll
+0x00007ffd0eb60000 - 0x00007ffd0eb8b000 	C:\Windows\System32\GDI32.dll
+0x00007ffd0e8c0000 - 0x00007ffd0e95e000 	C:\Windows\System32\msvcrt.dll
+0x00007ffd0de80000 - 0x00007ffd0df99000 	C:\Windows\System32\gdi32full.dll
+0x00007ffd0e480000 - 0x00007ffd0e51d000 	C:\Windows\System32\msvcp_win.dll
+0x00007ffd0f380000 - 0x00007ffd0f3af000 	C:\Windows\System32\IMM32.DLL
+0x00007ffc981b0000 - 0x00007ffc981bc000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\vcruntime140_1.dll
+0x00007ffcce1d0000 - 0x00007ffcce25d000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\msvcp140.dll
+0x00007ffc85c60000 - 0x00007ffc86a2b000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\server\jvm.dll
+0x00007ffd0e800000 - 0x00007ffd0e8b1000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ffd10530000 - 0x00007ffd105cf000 	C:\Windows\System32\sechost.dll
+0x00007ffd0e6e0000 - 0x00007ffd0e800000 	C:\Windows\System32\RPCRT4.dll
+0x00007ffd0dfa0000 - 0x00007ffd0dfc7000 	C:\Windows\System32\bcrypt.dll
+0x00007ffd0f6a0000 - 0x00007ffd0f70b000 	C:\Windows\System32\WS2_32.dll
+0x00007ffd0d1a0000 - 0x00007ffd0d1eb000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ffcf6130000 - 0x00007ffcf6157000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ffd01c30000 - 0x00007ffd01c3a000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ffd0d060000 - 0x00007ffd0d072000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ffd0c2d0000 - 0x00007ffd0c2e2000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ffc96ad0000 - 0x00007ffc96ada000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\jimage.dll
+0x00007ffd077a0000 - 0x00007ffd079a1000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ffce6280000 - 0x00007ffce62b4000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ffd0e5a0000 - 0x00007ffd0e622000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ffc85c20000 - 0x00007ffc85c40000 	C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\java.dll
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\jbr\bin\server
+
+VM Arguments:
+jvm_args: -Djava.rmi.server.hostname=127.0.0.1 -Duser.timezone=UTC -Xmx2048m -Xms128m -Djdbc.classpath=C:\Users\jamal.javadov\AppData\Local\Temp\RemoteDriver6.classpath.txt --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.desktop/java.awt.peer=ALL-UNNAMED --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=jdk.unsupported/sun.misc=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 
+java_command: com.intellij.database.remote.RemoteJdbcServer org.postgresql.Driver
+java_class_path (initial): C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\util_rt.jar;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\util-8.jar;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\groovy.jar;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\plugins\DatabaseTools\lib\jdbc-console.jar;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\modules\intellij.grid.types.jar;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\util.jar;C:\Users\jamal.javadov\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\bouncy-castle.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 1                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 4                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 134217728                                 {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2147483648                                {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 134217728                                 {product} {command line}
+    uintx NonNMethodCodeHeapSize                   = 5832780                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122912730                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122912730                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2147483648                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk-21
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Docker\Docker\resources\bin;\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Docker\Docker\resources\bin;C:\Users\jamal.javadov\AppData\Local\Microsoft\WindowsApps;C:\Users\jamal.javadov\AppData\Local\JetBrains\Toolbox\scripts;C:\Users\jamal.javadov\AppData\Local\Programs\Git\cmd
+USERNAME=jamal.javadov
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 9, GenuineIntel
+TMP=C:\Users\JAMAL~1.JAV\AppData\Local\Temp
+TEMP=C:\Users\JAMAL~1.JAV\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 0, weak refs: 0
+
+JNI global refs memory usage: 0, weak refs: 0
+
+Process memory usage:
+Resident Set Size: 10796K (0% of 8279244K total physical memory with 621944K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+OS uptime: 0 days 0:05 hours
+Hyper-V role detected
+
+CPU: total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 142 stepping 9 microcode 0xf4, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, hv, rdtscp, f16c
+Processor Information for the first 4 processors :
+  Max Mhz: 2904, Current Mhz: 2703, Mhz Limit: 2700
+
+Memory: 4k page, system-wide physical 8085M (607M free)
+TotalPageFile size 9758M (AvailPageFile size 121M)
+current process WorkingSet (physical memory assigned to process): 10M, peak: 10M
+current process commit charge ("private bytes"): 51M, peak: 179M
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.8+1-b1038.72) for windows-amd64 JRE (21.0.8+1-b1038.72), built on 2025-09-08 by "builduser" with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.

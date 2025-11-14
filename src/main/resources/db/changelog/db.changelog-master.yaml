@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/29-02-changelog.xml
+  - include:
+      file: db/changelog/29-03-changelog.xml
+  - include:
+      file: db/changelog/30-01-changelog.xml
+  - include:
+      file: db/changelog/30-03-changelog.xml
+  - include:
+      file: db/changelog/30-04-changelog.xml
+  - include:
+      file: db/changelog/03-01-changelog.xml
+  - include:
+      file: db/changelog/05-01-changelog.xml
+  - include:
+      file: db/changelog/05-02-changelog.xml
+  - include:
+      file: db/changelog/06-01-changelog.xml

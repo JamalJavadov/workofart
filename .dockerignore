@@ -1,0 +1,63 @@
+# Git
+.git
+.gitignore
+.gitattributes
+.gitlab-ci.yml
+
+# Gradle
+.gradle
+build/
+!build/libs/*.jar
+gradle-app.setting
+.gradletasknamecache
+
+# IDE
+.idea
+*.iml
+*.ipr
+*.iws
+.vscode
+.settings
+.project
+.classpath
+
+# Logs
+*.log
+logs/
+*.log.*
+hs_err_pid*
+replay_pid*
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Docker
+docker-compose*.yml
+Dockerfile
+.dockerignore
+
+# Documentation
+README.md
+HELP.md
+docs/
+*.md
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test
+coverage/
+test-results/
+build/reports/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.bak

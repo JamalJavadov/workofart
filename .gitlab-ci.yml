@@ -1,0 +1,167 @@
+# ============================================================================
+# GitLab CI/CD Pipeline - Windows Docker Runner
+# ============================================================================
+
+stages:
+  - build
+  - test
+  - docker
+
+# ============================================================================
+# Global Variables
+# ============================================================================
+variables:
+  CI_REGISTRY: git.att.az:5050
+  CI_REGISTRY_IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  DOCKER_DRIVER: overlay2
+  DOCKER_BUILDKIT: "1"
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: $CI_PIPELINE_IID
+  # IMAGE_TAG: "$CI_COMMIT_SHORT_SHA"
+
+# ============================================================================
+# Cache Configuration
+# ============================================================================
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
+
+# ============================================================================
+# Build Stage
+# ============================================================================
+build:jar:
+  stage: build
+  image: gradle:8.5-jdk21-alpine
+
+  script:
+    - chmod +x ./gradlew || true
+    - ./gradlew clean assemble -x test --no-daemon --build-cache
+
+  artifacts:
+    name: "jar-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 week
+
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+  cache:
+    key: "${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .gradle/wrapper
+      - .gradle/caches
+    policy: pull-push
+
+  tags:
+    - mmodule-docker
+
+# ============================================================================
+# Test Stage
+# ============================================================================
+test:unit:
+  stage: test
+  image: gradle:8.5-jdk21-alpine
+
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+
+  variables:
+    POSTGRES_DB: att-project-base
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    POSTGRES_HOST_AUTH_METHOD: trust
+    SPRING_PROFILES_ACTIVE: test
+    SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/att-project-base
+    SPRING_DATASOURCE_USERNAME: postgres
+    SPRING_DATASOURCE_PASSWORD: postgres
+    SPRING_LIQUIBASE_ENABLED: "false"
+    SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
+
+  before_script:
+    - apk add --no-cache postgresql-client
+    - for i in $(seq 1 30); do pg_isready -h postgres -U postgres && break || sleep 1; done
+    - |
+      if [ -f db/init/att-project-data.sql ]; then
+        echo "Loading seed data into test database..."
+        psql "postgresql://postgres:postgres@postgres:5432/att-project-base" \
+          -f db/init/att-project-data.sql
+      fi
+    - mkdir -p src/test/resources
+    - |
+      cat > src/test/resources/application-test.properties << 'EOF'
+      spring.datasource.url=jdbc:postgresql://postgres:5432/att-project-base
+      spring.datasource.username=postgres
+      spring.datasource.password=postgres
+      spring.jpa.hibernate.ddl-auto=create-drop
+      spring.liquibase.enabled=false
+      EOF
+    - chmod +x ./gradlew || true
+
+  script:
+    - ./gradlew test --no-daemon --build-cache --continue
+
+  artifacts:
+    when: always
+    paths:
+      - build/reports/tests/test/
+    reports:
+      junit: build/test-results/test/*.xml
+    expire_in: 1 week
+
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+  cache:
+    key: "${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .gradle/wrapper
+      - .gradle/caches
+    policy: pull
+
+  tags:
+    - mmodule-docker
+
+# ============================================================================
+# Docker Stage - Windows Docker Runner
+# ============================================================================
+docker:build-push:
+  stage: docker
+  image: docker:latest
+
+  services:
+    - name: docker:dind
+
+  before_script:
+    - |
+      for i in $(seq 1 60); do
+        docker info >/dev/null 2>&1 && break
+        echo "Waiting for Docker daemon... ($i/60)"; sleep 1
+      done
+    - echo "Logging into GitLab Container Registry..."
+    - docker login -u gitlab-ci-token -p "$CI_JOB_TOKEN" "$CI_REGISTRY"
+
+  script:
+    - docker build -t "$IMAGE_NAME:$IMAGE_TAG" -t "$IMAGE_NAME:latest" .
+    - docker push "$IMAGE_NAME:$IMAGE_TAG"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker push "$IMAGE_NAME:latest"
+      fi
+
+  needs:
+    - job: build:jar
+      artifacts: true
+    - job: test:unit
+      artifacts: false
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+  tags:
+    - mmodule

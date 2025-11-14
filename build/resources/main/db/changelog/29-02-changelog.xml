@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1761726459419-1" author="jamal.javadov">
+        <createTable tableName="answers">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_answers"/>
+            </column>
+            <column name="answer" type="VARCHAR(255)"/>
+            <column name="is_correct" type="BOOLEAN"/>
+            <column name="question_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-2" author="jamal.javadov">
+        <createTable tableName="exam_result">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_exam_result"/>
+            </column>
+            <column name="att_user_id" type="BIGINT"/>
+            <column name="exam_id" type="BIGINT"/>
+            <column name="question_id" type="BIGINT"/>
+            <column name="answer_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-3" author="jamal.javadov">
+        <createTable tableName="exams">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_exams"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-4" author="jamal.javadov">
+        <createTable tableName="question">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_question"/>
+            </column>
+            <column name="question" type="VARCHAR(255)"/>
+            <column name="exam_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-5" author="jamal.javadov">
+        <createTable tableName="role">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_role"/>
+            </column>
+            <column name="role" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-6" author="jamal.javadov">
+        <createTable tableName="user_roles">
+            <column name="role_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_roles"/>
+            </column>
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_roles"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-7" author="jamal.javadov">
+        <createTable tableName="users">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_users"/>
+            </column>
+            <column name="usernameatt" type="VARCHAR(30)"/>
+            <column name="full_name" type="VARCHAR(60)"/>
+            <column name="email" type="VARCHAR(120)"/>
+            <column name="phone_number" type="VARCHAR(20)"/>
+            <column name="department" type="VARCHAR(40)"/>
+            <column name="position" type="VARCHAR(50)"/>
+            <column name="employee_id" type="VARCHAR(40)"/>
+            <column name="manager_id" type="BIGINT"/>
+            <column name="join_date" type="DATE"/>
+            <column name="status" type="VARCHAR(20)"/>
+            <column name="office_location" type="VARCHAR(100)"/>
+            <column name="last_login" type="timestamp"/>
+            <column name="profile_picture_url" type="VARCHAR(255)"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761726459419-8" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="question_id" baseTableName="answers"
+                                 constraintName="FK_ANSWERS_ON_QUESTION" referencedColumnNames="id"
+                                 referencedTableName="question"/>
+    </changeSet>
+    <changeSet id="1761726459419-9" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="answer_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_ANSWER" referencedColumnNames="id"
+                                 referencedTableName="answers"/>
+    </changeSet>
+    <changeSet id="1761726459419-10" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="att_user_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_ATTUSER" referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+    <changeSet id="1761726459419-11" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="exam_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_EXAM" referencedColumnNames="id"
+                                 referencedTableName="exams"/>
+    </changeSet>
+    <changeSet id="1761726459419-12" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="question_id" baseTableName="exam_result"
+                                 constraintName="FK_EXAM_RESULT_ON_QUESTION" referencedColumnNames="id"
+                                 referencedTableName="question"/>
+    </changeSet>
+    <changeSet id="1761726459419-13" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="exam_id" baseTableName="question" constraintName="FK_QUESTION_ON_EXAM"
+                                 referencedColumnNames="id" referencedTableName="exams"/>
+    </changeSet>
+    <changeSet id="1761726459419-14" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="manager_id" baseTableName="users" constraintName="FK_USERS_MANAGER"
+                                 referencedColumnNames="id" referencedTableName="users"/>
+    </changeSet>
+    <changeSet id="1761726459419-15" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_roles"
+                                 constraintName="fk_userol_on_att_user" referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+    <changeSet id="1761726459419-16" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="user_roles" constraintName="fk_userol_on_role"
+                                 referencedColumnNames="id" referencedTableName="role"/>
+    </changeSet>
+
+</databaseChangeLog>

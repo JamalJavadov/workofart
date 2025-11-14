@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1761806256457-11" author="jamal.javadov">
+        <createTable tableName="department">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_department"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="parent_department_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1761806256457-12" author="jamal.javadov">
+        <addForeignKeyConstraint baseColumnNames="parent_department_id" baseTableName="department"
+                                 constraintName="FK_DEPARTMENT_ON_PARENTDEPARTMENT" referencedColumnNames="id"
+                                 referencedTableName="department"/>
+    </changeSet>
+    <changeSet id="1761806256457-1" author="jamal.javadov">
+        <dropColumn columnName="department" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-2" author="jamal.javadov">
+        <addColumn tableName="users">
+            <column name="department" type="BIGINT">
+                <constraints foreignKeyName="FK_USERS_ON_DEPARTMENT" references="department(id)"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1761806256457-3" author="jamal.javadov">
+        <modifyDataType columnName="email" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-4" author="jamal.javadov">
+        <modifyDataType columnName="employee_id" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-5" author="jamal.javadov">
+        <modifyDataType columnName="full_name" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-6" author="jamal.javadov">
+        <modifyDataType columnName="office_location" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-7" author="jamal.javadov">
+        <modifyDataType columnName="phone_number" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-8" author="jamal.javadov">
+        <modifyDataType columnName="position" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-9" author="jamal.javadov">
+        <modifyDataType columnName="status" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+    <changeSet id="1761806256457-10" author="jamal.javadov">
+        <modifyDataType columnName="usernameatt" newDataType="VARCHAR(255)" tableName="users"/>
+    </changeSet>
+
+</databaseChangeLog>
